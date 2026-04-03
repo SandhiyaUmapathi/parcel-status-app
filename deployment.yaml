@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: parcel-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: parcel-app
+  template:
+    metadata:
+      labels:
+        app: parcel-app
+    spec:
+      containers:
+        - name: parcel-app
+          image: sandhiya1701/parcel-app:latest
+          ports:
+            - containerPort: 8080
